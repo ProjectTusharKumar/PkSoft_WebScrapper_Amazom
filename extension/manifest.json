@@ -1,0 +1,41 @@
+{
+    "manifest_version": 3,
+    "name": "Amazon Product Scraper",
+    "version": "1.0",
+    "description": "Scrapes product details from Amazon product pages.",
+    "permissions": [
+        "activeTab",
+        "storage",
+        "scripting"
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "pk_soft_tile.png",
+            "48": "pk_soft_tile.png",
+            "128": "pk_soft_tile.png"
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.amazon.com/*",
+                "*://*.amazon.in/*",
+                "*://*.amazon.co.uk/*",
+                "*://*.amazon.de/*",
+                "*://*.amazon.co.jp/*",
+                "*://*.amazon.ca/*",
+                "*://*.amazon.com.au/*",
+                "file:///*"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ],
+    "icons": {
+        "16": "pk_soft_tile.png",
+        "48": "pk_soft_tile.png",
+        "128": "pk_soft_tile.png"
+    }
+}
